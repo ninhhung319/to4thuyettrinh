@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đừng chỉ đứng nhìn: văn hóa ứng xử nơi công cộng</title>
+<meta name="claude:search" content="Trang kế hoạch tuyên truyền vai trò của học sinh trong văn hóa ứng xử nơi công cộng. Có quả cầu 3D kéo để xoay, hình vẽ động, thẻ lật, kịch bản clip và bảng phân công.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4ff;--ink:#1c1b4b;--card:#fff;--a:#ff5c7a;--b:#ffb627;--c:#12b5a5;--d:#6c5ce7;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11103a;--ink:#f2f0ff;--card:#1f1d55;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#11103a;--ink:#f2f0ff;--card:#1f1d55;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 'Be Vietnam Pro',sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.2}
+h2{font-size:clamp(28px,5vw,50px);text-align:center;margin-bottom:30px}
+h3{font-size:1.35em;margin-bottom:8px}
+section,header{max-width:1100px;margin:auto;padding:64px 20px;perspective:1200px}
+header{min-height:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center;gap:30px}
+h1{font-size:clamp(36px,6.5vw,74px);color:var(--d)}
+#bar{position:fixed;top:0;left:0;height:6px;width:0;z-index:9;background:linear-gradient(90deg,var(--a),var(--b),var(--c))}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.card{background:var(--card);border-radius:24px;padding:24px;border-top:8px solid var(--k,var(--d));box-shadow:0 18px 30px -18px var(--k,var(--d));transition:transform .2s;overflow-wrap:anywhere}
+.card ul{padding-left:20px}
+.r{opacity:0;translate:0 70px;rotate:x -35deg;transition:opacity .8s,translate .9s cubic-bezier(.2,.8,.2,1),rotate .9s,transform .2s}
+.r.in{opacity:1;translate:0 0;rotate:x 0deg}
+.big{background:linear-gradient(120deg,var(--d),#b83280,#d63f5c,var(--d));background-size:300%;animation:flow 9s linear infinite;color:#fff;border-radius:30px;padding:40px 24px;text-align:center}
+@keyframes flow{to{background-position:300%}}
+svg{width:100%;height:auto;max-width:420px;display:block;margin:auto}
+.bob{animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-12px)}}
+.stage{height:360px;perspective:900px;display:grid;place-items:center;touch-action:pan-y;cursor:grab}
+.globe{position:relative;width:260px;height:260px;transform-style:preserve-3d}
+.globe i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--c);opacity:.6}
+.globe span{position:absolute;left:50%;top:50%;translate:-50% -50%;font:600 16px 'Be Vietnam Pro';background:var(--card);padding:6px 14px;border-radius:30px;white-space:nowrap;box-shadow:0 6px 16px #0003}
+.heart{position:absolute;inset:80px;display:grid;place-items:center;font-size:80px;color:var(--a);animation:beat 1.4s infinite}
+@keyframes beat{15%{scale:1.2}30%{scale:1}}
+.flip{perspective:900px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:240px;display:grid}
+.flip>div{display:grid;transform-style:preserve-3d;transition:transform .8s}
+.flip .card{grid-area:1/1;backface-visibility:hidden;display:grid;place-content:center;gap:10px}
+.flip .card+.card{transform:rotateY(180deg)}
+.flip.on>div{transform:rotateY(180deg)}
+.time{border-left:6px solid var(--d);padding-left:24px;display:grid;gap:22px}
+.bub{position:fixed;border-radius:50%;z-index:-1;opacity:.25;animation:up linear infinite}
+@keyframes up{from{transform:translateY(110vh)}to{transform:translateY(-20vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.r{opacity:1;translate:0;rotate:none}}
+</style></head><body>
+<div id="bar"></div>
+<header>
+<div><p><b>Tổ 4 · Kế hoạch tuyên truyền</b></p><h1>Đừng chỉ đứng nhìn, hãy là người tạo nên sự thay đổi</h1><p>Vai trò và trách nhiệm của học sinh trong văn hóa ứng xử nơi công cộng.</p></div>
+<div><div class="stage" id="st"><div class="globe" id="gl"><div class="heart">♥</div></div></div><p style="text-align:center">Kéo ngang để xoay quả cầu</p></div>
+</header>
+<main id="m"></main>
+<script>
+const $=i=>document.getElementById(i),m=$('m'),K=['var(--a)','var(--b)','var(--c)','var(--d)'];
+const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const card=(t,body,i)=>`<div class="card r tilt" style="--k:${K[i%4]}"><h3>${t}</h3>${body}</div>`;
+const sec=(t,html)=>m.insertAdjacentHTML('beforeend',`<section>${t?`<h2>${t}</h2>`:''}${html}</section>`);
+
+// Hình vẽ: công viên và các bạn học sinh
+const kid=(x,c,d)=>`<g transform="translate(${x} 150)"><g class="bob" style="animation-delay:${d}s"><circle cy="0" r="20" fill="#ffd2a8"/><path d="M-21-3q4-30 42 0q-20-9-42 0" fill="#3b2416"/><circle cx="-7" cy="2" r="2.5"/><circle cx="7" cy="2" r="2.5"/><path d="M-7 10q7 7 14 0" stroke="#000" fill="none" stroke-width="2"/><rect x="-20" y="22" width="40" height="52" rx="14" fill="${c}"/><path d="M-9 72v26M9 72v26M-19 34l-16 22M19 34l18-26" stroke="${c}" stroke-width="9" stroke-linecap="round"/></g></g>`;
+sec('',`<svg viewBox="0 0 420 270" role="img" aria-label="Các bạn học sinh cùng nhặt rác trong công viên"><circle class="bob" cx="355" cy="50" r="30" fill="#ffb627"/><ellipse cx="210" cy="255" rx="205" ry="18" fill="#57b96b"/><path d="M45 245v-90" stroke="#8a5a32" stroke-width="12"/><circle cx="45" cy="135" r="42" fill="#2f9e62"/>${kid(130,'#ff5c7a',0)}${kid(215,'#6c5ce7',.5)}${kid(295,'#12b5a5',1)}<g transform="translate(350 200)"><path d="M0 0h42l-6 48H6z" fill="#3d7bd9"/><rect x="-4" y="-9" width="50" height="9" rx="4" fill="#24559e"/><text x="21" y="30" text-anchor="middle" font-size="24" fill="#fff">♻</text></g></svg>`);
+
+sec('I. Mục tiêu kế hoạch','<div class="g">'+[
+['🧠 Về nhận thức',['Giúp học sinh hiểu được ý nghĩa, tầm quan trọng của văn hóa ứng xử nơi công cộng.','Nhận thức rằng mỗi hành động, lời nói của bản thân đều có thể ảnh hưởng đến những người xung quanh và hình ảnh của cộng đồng.']],
+['💛 Về thái độ',['Hình thành thái độ tôn trọng, lịch sự, có trách nhiệm với mọi người.','Phê phán những hành vi thiếu văn minh như xả rác, chen lấn, nói tục, gây mất trật tự, thờ ơ trước khó khăn của người khác.']],
+['🤝 Về hành động',['Khuyến khích học sinh chủ động thực hiện những hành động đẹp tại trường học, công viên, nơi công cộng và các địa điểm tham quan.','Lan tỏa lối sống văn minh, góp phần xây dựng cộng đồng thân thiện, văn minh và tích cực.']]
+].map((a,i)=>card(a[0],li(a[1]),i)).join('')+'</div>');
+
+sec('II. Đối tượng tuyên truyền',`<p style="text-align:center;margin-bottom:22px"><b>Đối tượng: Học sinh THPT Ba Chẽ</b><br>Đặc điểm và nhu cầu</p><div class="g">${card('🎒 Học sinh','Là lứa tuổi năng động, thường xuyên sử dụng mạng xã hội, có khả năng tiếp nhận và lan tỏa thông điệp nhanh chóng.',2)}${card('🏞️ Người dân và khách tham quan','Cần nâng cao ý thức giữ gìn vệ sinh, trật tự và tôn trọng không gian chung.',1)}</div>`);
+
+sec('III. Thông điệp tuyên truyền',`<div class="big r"><h2>“Đừng để sự văn minh chỉ nằm trên lời nói!<br>Hãy bắt đầu từ chính bạn”</h2></div><div class="g" style="margin-top:22px">${card('Thông điệp phụ 1','Văn minh không bắt đầu từ những điều lớn lao. Văn minh bắt đầu từ chính chúng ta.',0)}${card('Thông điệp phụ 2','Là học sinh, hãy bắt đầu thay đổi cộng đồng bằng chính những hành động nhỏ của mình.',3)}</div>`);
+
+sec('IV. Kế hoạch thực hiện clip tuyên truyền (5 phút)',`<p style="text-align:center;margin-bottom:24px"><b>Tên clip:</b> “Đừng chỉ đứng nhìn – Hãy là người tạo nên sự thay đổi”<br><b>Hình thức:</b> Video tình huống kết hợp thuyết minh, thông điệp và hình ảnh hành động thực tế.<br>Chạm vào thẻ để lật xem cách thể hiện.</p><div class="g">${[
+['🚯','0:00 – 0:35','Mở đầu: Những hành vi thiếu văn minh nơi công cộng.','Quay các tình huống xả rác, chen lấn, nói chuyện ồn ào, thiếu ý thức, thuyết minh dẫn dắt.'],
+['🌳','0:35 – 1:00','Từ hành động nhỏ đến trách nhiệm cá nhân','Một nhóm học sinh ăn uống tại công viên, sau đó vô tư bỏ rác lại trên ghế đá. Một bạn trong nhóm chủ động nhắc.'],
+['🤫','1:00 – 1:15','Nơi cộng đồng','Nhóm học sinh nói chuyện lớn tiếng. Một học sinh khác nhắc nhở nhẹ nhàng trật tự.'],
+['❓','1:15 – 1:45','Điều gì xảy ra nếu ai cũng chỉ nghĩ cho mình?','Một bạn thuyết minh nội dung.'],
+['🙋','1:45 – 2:10','Học sinh có thể làm gì?','Các bạn lần lượt xuất hiện nói một câu về hành động thực tế học sinh có thể làm.'],
+['📣','2:10 – 3:00','Kết thúc: Lan tỏa thông điệp.','Đại diện nhóm thuyết minh, toàn nhóm cùng xuất hiện và gửi lời kêu gọi.']
+].map((a,i)=>`<button class="flip r" style="--k:${K[i%4]}"><div><span class="card"><span style="font-size:52px">${a[0]}</span><b>${a[1]}</b><span>${a[2]}</span></span><span class="card">${a[3]}</span></div></button>`).join('')}</div>`);
+
+sec('V. Phân công công việc','<div class="g">'+[
+['🌟 Nhóm trưởng','Tuệ An','Phân công công việc, nhắc nhở, khuyến khích các thành viên; lên nội dung, tình huống, lời thoại và thông điệp cho video.'],
+['🎬 Đạo diễn, quay phim, dựng clip','Bảo Khanh','Sắp xếp các cảnh quay, hướng dẫn diễn xuất; chuẩn bị thiết bị, ghi hình các tình huống; chỉnh sửa hình ảnh, âm thanh, phụ đề, hiệu ứng và hoàn thiện video. Xây dựng kế hoạch.'],
+['🎙️ Thuyết minh','Khánh Vy','Đọc lời dẫn, truyền tải thông điệp và lời kêu gọi trong video.'],
+['🎭 Diễn xuất','Uyển Nhi, Tuệ An, Quốc Hưng, Hoàng Nghiệp, Hùng Thắng, Việt Đức, Gia Khánh','Đảm nhận các vai diễn trong những tình huống và một số nội dung cần tuyên truyền.']
+].map((a,i)=>card(a[0],`<p><b>${a[1]}</b></p><p>${a[2]}</p>`,i)).join('')+'</div><p style="text-align:center;margin-top:22px">Trong thời gian quay clip các thành viên phải hỗ trợ nhau nếu có thể.</p>');
+
+sec('VI. Thời gian và địa điểm thực hiện','<h3>Thời gian dự kiến</h3><div class="time">'+[
+['Ngày 1','Thảo luận, thống nhất chủ đề và xây dựng kịch bản.'],
+['Ngày 2','Chuẩn bị đạo cụ, phân công vai diễn và địa điểm. Tiến hành quay các tình huống và hoạt động thực tế.'],
+['Ngày 4','Dựng video, cả nhóm xem lại, chỉnh sửa và hoàn thiện sản phẩm.']
+].map((a,i)=>card(a[0],a[1],i)).join('')+'</div><div style="margin-top:30px">'+card('📍 Địa điểm',li(['Trường học.','Một số tuyến đường, địa điểm sinh hoạt chung phù hợp.']),2)+'</div>');
+
+sec('VII. Kết quả dự kiến','<div class="g">'+['Hoàn thành một video tuyên truyền có thời lượng khoảng 3 phút.','Giúp học sinh nâng cao nhận thức và ý thức trách nhiệm trong ứng xử nơi công cộng.','Khuyến khích các thành viên trong lớp thực hiện những hành động đẹp và lan tỏa đến mọi người.','Góp phần xây dựng hình ảnh học sinh năng động, văn minh, có trách nhiệm với cộng đồng và xã hội.'].map((t,i)=>card(['🎥','💡','🌈','🏆'][i],t,i)).join('')+'</div>');
+
+sec('Thông điệp cuối cùng','<div class="big r"><p style="font-size:1.25em">Thành công của kế hoạch không chỉ được thể hiện qua chất lượng video mà còn qua những thay đổi tích cực trong nhận thức và hành động của mỗi thành viên sau khi tham gia tuyên truyền.</p></div>');
+
+// Quả cầu 3D
+const gl=$('gl');
+for(let i=0;i<6;i++)gl.insertAdjacentHTML('beforeend',`<i style="transform:rotateY(${i*30}deg)"></i>`);
+const words=['Lịch sự','Tôn trọng','Giữ vệ sinh','Xếp hàng','Giúp đỡ','Trật tự'];
+const sp=words.map(t=>{const s=document.createElement('span');s.textContent=t;gl.append(s);return s});
+let ang=0,last=null;
+(function spin(){if(last===null)ang+=.35;gl.style.transform=`rotateX(-12deg) rotateY(${ang}deg)`;sp.forEach((s,i)=>s.style.transform=`rotateY(${i*60}deg) translateY(${(i%3-1)*62}px) translateZ(150px)`);requestAnimationFrame(spin)})();
+const st=$('st');
+st.onpointerdown=e=>{last=e.clientX;st.setPointerCapture(e.pointerId)};
+st.onpointermove=e=>{if(last!==null){ang+=(e.clientX-last)*.6;last=e.clientX}};
+st.onpointerup=st.onpointercancel=()=>last=null;
+
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.r').forEach((e,i)=>{e.style.transitionDelay=(i%3)*.12+'s';io.observe(e)});
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+document.querySelectorAll('.tilt').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*12}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*12}deg)`};c.onpointerleave=()=>c.style.transform=''});
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%'},{passive:true});
+for(let i=0;i<16;i++){const b=document.createElement('div'),s=14+Math.random()*50;b.className='bub';b.style.cssText=`left:${Math.random()*100}%;top:0;width:${s}px;height:${s}px;background:${K[i%4]};animation-duration:${12+Math.random()*16}s;animation-delay:-${Math.random()*20}s`;document.body.append(b)}
+</script></body></html>
